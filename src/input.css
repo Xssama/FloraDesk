@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+    --color-forest-green: #244B38;
+    --color-sage-green: #78866b;
+    --color-warm-white: #F7F8F5;
+    --color-dark-charcoal: #252B27;
+    --color-soft-red: #d63232;
+    --color-soft-green: #329932;
+    --color-ligth-gray-green: #E6EAE4;
+}
+
+.critical-status {
+    background-color: #ff9999;
+    color: var(--color-soft-red);
+}
+
+.normal-status {
+    background-color: #84f080;
+    color: var(--color-soft-green);
+}
