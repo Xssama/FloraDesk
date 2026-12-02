@@ -110,9 +110,11 @@
                 <div class="flex justify-between gap-2">
                     <select name="plants-categories" id="select-plant-category" class="flex-1 p-2 border-2 border-ligth-gray-green rounded-2xl text-lg">
                         <option value="" disabled hidden selected>Toutes catégories</option>
-                        <option value="aromatique">Aromatique</option>
-                        <option value="interior-plant">Plante d'intérieur</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
                         <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
                     </select>
                     <select name="plants-sorts" id="plants-sorts" class="flex-1 p-2 border-2 border-ligth-gray-green rounded-2xl text-lg font-than">
                         <option value="" disabled selected hidden>trier par: Nom</option>
@@ -122,20 +124,20 @@
                 </div>
             </div>
             <div>
-                <ul id="stocks-liste">
+                <ul id="stocks-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-3 gap-2">
                     
                 </ul>
             </div>
         </section>
     </main>
     <footer></footer>
-    <template>
-        <article class="bg-white pb-3 border-2 border-ligth-gray-green shadow-lg rounded-xl">
-            <div class="">
-                <img src="./assets/images/Image-non-disponible.webp">
+    <template id="stock-card-template">
+        <article class="bg-white border-2 border-ligth-gray-green shadow-lg rounded-xl">
+            <div class="border-0 rounded-t-2xl h-96 w-full">
+                <img src="./assets/images/Image-non-disponible.webp" class="border-0 rounded-t-2xl stock-image h-full w-full  object-cover">
             </div>
-            <div class="flex justify-between">
-                <div class="flex flex-col gap-2 pl-2 pt-3">
+            <div class="flex justify-between py-5 pl-3">
+                <div class="flex flex-col gap-2">
                     <p class="stock-status normal-status border-0 text-lg rounded-2xl font-bold shadow-sm text-center "></p>
                     <p class="stock-name text-2xl font-semibold"></p>
                     <p class="stock-category text-lg text-sage-green"></p>
@@ -143,7 +145,7 @@
                         stock - <span class="stock-quantite"></span></p>
                 </div>
                 <div class="self-baseline-last pr-2">
-                    <p class="text-2xl font-semibold"><span></span> DH</p>
+                    <p class="text-2xl font-semibold"><span class="unit-price"></span> DH</p>
                 </div>
             </div>
         </article>
