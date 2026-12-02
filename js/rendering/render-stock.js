@@ -1,5 +1,7 @@
+import { filterByCategory, filterBySearch } from "../filters/filter-stock.js"
+import { sortByName, sortByPrice } from "../sorts/sort-stocks.js"
+
 const card_template = document.getElementById('stock-card-template')
-const stocks_liste = document.getElementById('stocks-list')
 export function createStockCard(stock_obj)
 {
     const card = card_template.content.cloneNode(true)
@@ -26,5 +28,34 @@ export function createStockCard(stock_obj)
         stock_status.classList.remove('critical-status')
         quantity_element.classList.add('text-green-800')
     }
-    stocks_liste.appendChild(card)
+    return card
+}
+
+export function applySorting(stock_arr, sortValue)
+{   
+    switch (sortValue) {
+        case 'name-asc':
+            return sortByName(stock_arr)
+        case 'name-desc':
+            return sortByName(stock_arr, 'desc')
+        case 'price-asc':
+            return sortByPrice(stock_arr)
+        case 'price-desc':
+            return sortByPrice(stock_arr, 'desc')
+        default:
+            return stock_arr;
+    }
+}
+
+export function applyFilters(stocks_arr, searchInput='', category='')
+{
+    let filtredTable = stocks_arr
+    
+    if (searchInput != '') {
+        filtredTable = filterBySearch(filtredTable, searchInput)
+    }
+    if (category != '') {
+        filtredTable = filterByCategory(filtredTable, category)
+    }
+    return filtredTable
 }
