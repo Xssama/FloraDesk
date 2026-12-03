@@ -1,4 +1,4 @@
-import { addPlantToState, getPlnatsFromState, returnNextPlantID, setPlantsToLS } from "./storage/plants-storage.js"
+import { addPlantToState, editPlantToState, getPlnatsFromState, returnNextPlantID, setPlantsToLS } from "./storage/plants-storage.js"
 import { normalizeText } from "./utils.js"
 import { plantTitleValidation, plantScientificNameValidation, priceValidation, quantityValidation, categoryValidation, expositionValidation, arrosageValidation } from "./validations.js"
 
@@ -83,7 +83,7 @@ export function validatePlantForm()
         arrosage
 }
 
-export function addPlant(update=false)
+export function addPlant(update=false, plantID = -1)
 {
     if (!validatePlantForm()) {
         return false
@@ -91,18 +91,26 @@ export function addPlant(update=false)
     else
     {
         const plant_obj = {
-            id: returnNextPlantID(),
+            id: "",
             name: normalizeText(plant_title.value),
             scientificName: normalizeText(plant_scientificName.value),
             category: plant_category.value,
             exposition: plant_exposition.value,
             watering: plant_watering.value,
-            quantity: stock_quantity.value,
-            price: unit_price.value,
+            quantity: parseInt(stock_quantity.value),
+            price: parseFloat(unit_price.value),
             image: ''
         }
         
-        addPlantToState(plant_obj)
+        if (update && plantID != -1) {
+            plant_obj.id = plantID
+            editPlantToState(plantID, plant_obj)
+        }
+        else
+        {
+            plant_obj.id = returnNextPlantID()
+        }
         setPlantsToLS(getPlnatsFromState())
     }
+    return true
 }

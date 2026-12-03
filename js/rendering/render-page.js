@@ -26,6 +26,7 @@ export function initDialog(dialog_element, plantToUpdate_obj = null)
     
     if (plantToUpdate_obj == null) {
         [...form.elements].forEach(function(element){
+            element.disabled = false
             if (element.tagName === "INPUT" || element.tagName === 'SELECT') {
                 element.value = ''
             }
