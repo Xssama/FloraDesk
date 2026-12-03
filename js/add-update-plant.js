@@ -24,7 +24,6 @@ function validateTitle() {
     const isValid = plantTitleValidation(plant_title.value);
 
     return showFieldError(
-        plant_title,
         plant_title_error,
         isValid,
         "Le nom de la plante doit contenir entre 3 et 80 caractères."
@@ -37,7 +36,6 @@ function validateScientificName() {
     );
 
     return showFieldError(
-        plant_scientificName,
         scientificName_error,
         isValid,
         "Le nom scientifique doit contenir entre 3 et 80 caractères."
@@ -48,7 +46,6 @@ function validatePrice() {
     const isValid = priceValidation(unit_price.value);
 
     return showFieldError(
-        unit_price,
         unit_price_error,
         isValid,
         "Veuillez saisir un prix valide supérieur ou égal à 0."
@@ -59,7 +56,6 @@ function validateQuantity() {
     const isValid = quantityValidation(stock_quantity.value);
 
     return showFieldError(
-        stock_quantity,
         quantity_error,
         isValid,
         "Veuillez saisir une quantité entière valide supérieure ou gale à 0."
