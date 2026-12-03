@@ -12,7 +12,7 @@ const plant_category = document.getElementById('plant-category')
 const plant_exposition = document.getElementById('plant-exposition')
 const plant_watering = document.getElementById('plant-watering')
 
-function showFieldError(input, errorElement, isValid, message) {
+function showFieldError(errorElement, isValid, message) {
     errorElement.textContent = isValid ? "" : message;
 
     errorElement.classList.toggle("hidden", isValid);
