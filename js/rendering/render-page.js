@@ -1,5 +1,6 @@
 import { applyFilters, applySorting, createStockCard } from "./render-stock.js";
 import { getPlants } from "../requests/stock-services.js";
+import { setPlantsToState, getPlnatsFromState } from "../storage/plants-storage.js";
 
 const empty_search = document.getElementById('empty-search')
 const network_failed = document.getElementById('network-failed')
@@ -13,6 +14,36 @@ const plants_sorts = document.getElementById('plants-sorts')
 
 const stocks_liste = document.getElementById('stocks-list')
 
+export function initDialog(dialog_element, plantToUpdate_obj = null)
+{
+    const form = dialog_element.querySelector('form')
+
+    const errorParagraphs = form.querySelectorAll('p')
+    errorParagraphs.forEach(function(paragraph){
+        paragraph.textContent = ''
+        paragraph.classList.add('hidden')
+    })
+    
+    if (plantToUpdate_obj == null) {
+        [...form.elements].forEach(function(element){
+            if (element.tagName === "INPUT" || element.tagName === 'SELECT') {
+                element.value = ''
+            }
+        })
+    }
+    else
+    {
+        form.querySelector('#plant-title').value = plantToUpdate_obj.title
+        form.querySelector('#plant-scientificName').value = plantToUpdate_obj.scientificName
+        form.querySelector('#unit-price').value = plantToUpdate_obj.price
+        form.querySelector('#stock-quantity').value = plantToUpdate_obj.quantity
+        form.querySelector('#plant-category').value = plantToUpdate_obj.category
+        form.querySelector('#plant-exposition').value = plantToUpdate_obj.exposition
+        form.querySelector('#plant-watering').value = plantToUpdate_obj.watering
+        form.querySelector('#plant-image').value = plantToUpdate_obj.image
+    }
+    dialog_element.showModal()
+}
 function hideAllMessages()
 {
     loading_state.classList.add('hidden')
@@ -38,19 +69,20 @@ export async function LoadStocksCards()
 
     try {
         const plantsData = await getPlants()
+      
+        setPlantsToState(plantsData)
         loading_state.classList.add('hidden')
         if (plantsData.length == 0) {
             catalogue_empty.classList.remove('hidden')
             AddCardsToListe(plantsData)
             return
         }
-        let stocksDataToShow = applyFilters(plantsData, search_input.value, plants_categories.value)
+        let stocksDataToShow = applyFiltersAndSorting(plantsData)
         if (stocksDataToShow.length == 0) {
             empty_search.classList.remove('hidden')
             AddCardsToListe(stocksDataToShow)
             return
         }
-        stocksDataToShow = applySorting(stocksDataToShow, plants_sorts.value)
 
         AddCardsToListe(stocksDataToShow)
     } catch (error) {
@@ -63,17 +95,37 @@ export async function LoadStocksCards()
         
     }
 }
+function applyFiltersAndSorting(arr)
+{
+    let filtredData = applyFilters(arr, search_input.value, plants_categories.value)
+    filtredData = applySorting(filtredData, plants_sorts.value)
+
+    return filtredData
+}
+export function ShowfilterPlantsCards(Plants_data = null)
+{
+    if (Plants_data == null) {
+        Plants_data = getPlnatsFromState()
+    }
+    let stocksDataToShow = applyFiltersAndSorting(Plants_data)
+        if (stocksDataToShow.length == 0) {
+            empty_search.classList.remove('hidden')
+            AddCardsToListe(stocksDataToShow)
+            return
+        }
+        AddCardsToListe(stocksDataToShow)   
+}
 
 search_input.addEventListener('input', async function () {
-    await LoadStocksCards()    
+    ShowfilterPlantsCards(getPlnatsFromState())   
 })
 plants_categories.addEventListener('change', async function () {
-    await LoadStocksCards()
+    ShowfilterPlantsCards(getPlnatsFromState())
 })
 plants_sorts.addEventListener('change', async function () {
-    await LoadStocksCards()
+    ShowfilterPlantsCards(getPlnatsFromState())
 })
-export function renderPage()
+export async function renderPage()
 {
-
+    await LoadStocksCards()
 }

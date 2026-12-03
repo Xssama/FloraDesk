@@ -1,3 +1,5 @@
+import { addPlantToState, getPlnatsFromState, returnNextPlantID, setPlantsToLS } from "./storage/plants-storage.js"
+import { normalizeText } from "./utils.js"
 import { plantTitleValidation, plantScientificNameValidation, priceValidation, quantityValidation, categoryValidation, expositionValidation, arrosageValidation } from "./validations.js"
 
 const plant_title = document.getElementById('plant-title')
@@ -79,4 +81,28 @@ export function validatePlantForm()
         category &&
         exposition &&
         arrosage
+}
+
+export function addPlant(update=false)
+{
+    if (!validatePlantForm()) {
+        return false
+    }
+    else
+    {
+        const plant_obj = {
+            id: returnNextPlantID(),
+            name: normalizeText(plant_title.value),
+            scientificName: normalizeText(plant_scientificName.value),
+            category: plant_category.value,
+            exposition: plant_exposition.value,
+            watering: plant_watering.value,
+            quantity: stock_quantity.value,
+            price: unit_price.value,
+            image: ''
+        }
+        
+        addPlantToState(plant_obj)
+        setPlantsToLS(getPlnatsFromState())
+    }
 }

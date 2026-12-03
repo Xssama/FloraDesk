@@ -20,12 +20,12 @@ export function setPlantsToState(data)
 {
     state.length = 0
     data.forEach(function(element){
-        state.push(element)
+        state.plants.push(element)
     })
 }
 export function addPlantToState(plant_obj)
 {
-    state.push(plant_obj)
+    state.plants.push(plant_obj)
 }
 export function editPlantToState(plantID, plant_obj)
 {
@@ -61,3 +61,10 @@ export function deletePlantFromState(plantID)
     return false
 }
 
+export function returnNextPlantID()
+{
+    const lastID = state.plants[state.plants.length -1 ].id
+    const NextPlantID_LastDigits = Number(lastID.slice(4, 7)) + 1
+    const NextPlantid = 'plt-' + NextPlantID_LastDigits.toString().padStart(3, "0")
+    return NextPlantid
+}
