@@ -1,0 +1,86 @@
+import { plantTitleValidation, plantScientificNameValidation, priceValidation, quantityValidation, categoryValidation, expositionValidation, arrosageValidation } from "./validations.js"
+
+const plant_title = document.getElementById('plant-title')
+const plant_title_error = document.getElementById('plant-title-error')
+const plant_scientificName = document.getElementById('plant-scientificName')
+const scientificName_error = document.getElementById('scientificName-error')
+const unit_price = document.getElementById('unit-price')
+const unit_price_error = document.getElementById('unit-price-error')
+const stock_quantity = document.getElementById('stock-quantity')
+const quantity_error = document.getElementById('quantity-error')
+const plant_category = document.getElementById('plant-category')
+const plant_exposition = document.getElementById('plant-exposition')
+const plant_watering = document.getElementById('plant-watering')
+
+function showFieldError(input, errorElement, isValid, message) {
+    errorElement.textContent = isValid ? "" : message;
+
+    errorElement.classList.toggle("hidden", isValid);
+
+    return isValid;
+}
+
+function validateTitle() {
+    const isValid = plantTitleValidation(plant_title.value);
+
+    return showFieldError(
+        plant_title,
+        plant_title_error,
+        isValid,
+        "Le nom de la plante doit contenir entre 3 et 80 caractères."
+    );
+}
+
+function validateScientificName() {
+    const isValid = plantScientificNameValidation(
+        plant_scientificName.value
+    );
+
+    return showFieldError(
+        plant_scientificName,
+        scientificName_error,
+        isValid,
+        "Le nom scientifique doit contenir entre 3 et 80 caractères."
+    );
+}
+
+function validatePrice() {
+    const isValid = priceValidation(unit_price.value);
+
+    return showFieldError(
+        unit_price,
+        unit_price_error,
+        isValid,
+        "Veuillez saisir un prix valide supérieur ou égal à 0."
+    );
+}
+
+function validateQuantity() {
+    const isValid = quantityValidation(stock_quantity.value);
+
+    return showFieldError(
+        stock_quantity,
+        quantity_error,
+        isValid,
+        "Veuillez saisir une quantité entière valide supérieure ou gale à 0."
+    );
+}
+
+export function validatePlantForm()
+{
+    const Title = validateTitle()
+    const scientificName = validateScientificName()
+    const price = validatePrice()
+    const quantity = validateQuantity()
+    const category = categoryValidation(plant_category.value)
+    const exposition = categoryValidation(plant_exposition.value)
+    const arrosage = categoryValidation(plant_watering.value)
+
+    return Title &&
+        scientificName &&
+        price &&
+        quantity &&
+        category &&
+        exposition &&
+        arrosage
+}

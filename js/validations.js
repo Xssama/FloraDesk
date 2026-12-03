@@ -1,6 +1,6 @@
 import { normalizeText } from "./utils.js";
 
-function  plantTitleValidation(title, min_length=3, max_length=80)
+export function  plantTitleValidation(title, min_length=3, max_length=80)
 {
     const title_normalized = normalizeText(title)
     if (title_normalized == '' || title_normalized.length < min_length || title_normalized.length > max_length) {
@@ -9,16 +9,16 @@ function  plantTitleValidation(title, min_length=3, max_length=80)
     return true
 }
 
-function  plantScientificNameValidation(scientificName, min_length=3, max_length=80)
+export function  plantScientificNameValidation(scientificName, min_length=3, max_length=80)
 {
-    const scientificName_normalized = normalizeText(title)
+    const scientificName_normalized = normalizeText(scientificName)
     if (scientificName_normalized == '' || scientificName_normalized.length < min_length || scientificName_normalized.length > max_length) {
         return false
     }
     return true
 }
 
-function priceValidation(price_str, minPrice=0)
+export function priceValidation(price_str, minPrice=0)
 {
     const price_float = parseFloat(price_str)
     if (Number.isNaN(price_float) || price_float < minPrice) {
@@ -27,10 +27,11 @@ function priceValidation(price_str, minPrice=0)
     return true
 }
 
-function quantityValidation(quantity)
+export function quantityValidation(quantity)
 {
-    const quantity_Num = parseInt(quantity)
-    if (Number.isNaN(quantity_Num) || quantity_Num < minPrice) {
+    const quantity_Num = Number(quantity)
+
+    if (!Number.isInteger(quantity_Num)) {
         return false
     }
     return true
