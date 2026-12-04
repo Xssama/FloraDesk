@@ -1,8 +1,10 @@
 //plants
+import { showConfirmationDialog } from "./confirm-dialog.js";
 import { initDialog, renderPage } from "./rendering/render-page.js"
 import { addPlant, validatePlantForm } from "./add-update-plant.js";
 import { ShowfilterPlantsCards } from "./rendering/render-page.js";
-import { returnPlantFromState } from "./storage/plants-storage.js";
+import { deletePlantFromState, getPlnatsFromState, returnPlantFromState, setPlantsToLS } from "./storage/plants-storage.js";
+
 await renderPage()
 const add_plant_dialog = document.getElementById('add-plant-dialog')
 const plant_adding_form = document.getElementById('plant-adding-form')
@@ -54,7 +56,7 @@ plant_adding_form.addEventListener('submit', function(event){
 })
 
 
-function handleStockListeEvents(event)
+async function handleStockListeEvents(event)
 {
     const button = event.target.closest('button[data-action="edit-plant"], button[data-action="delete-plant"]')
     if (!button) {
@@ -68,8 +70,19 @@ function handleStockListeEvents(event)
     if (button.getAttribute('data-action') === "edit-plant") {
         initDialog(add_plant_dialog, plant_Obj)
     }
-    else if (button.getAttribute('data-action')) {
+    else if (button.getAttribute('data-action') === "delete-plant") {
+        const confirmation_result = await showConfirmationDialog({
+            title: 'Suppression d\'une plante',
+            message: `Êtes-vous sûr de vouloir supprimer cet plante: ${plant_Obj.name}?`,
+            cancelText: 'Cancel',
+            confirmText: 'supprimer'
+        })
         
+        if (confirmation_result) {
+            deletePlantFromState(plantID)
+            setPlantsToLS(getPlnatsFromState())
+            ShowfilterPlantsCards()
+        }
     }
     
 }
