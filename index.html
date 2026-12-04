@@ -46,15 +46,20 @@
             </div>
         </section>
         <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-3">
-            <article class="bg-white border-2 border-ligth-gray-green rounded-2xl px-2 py-1">
+            <div class="md:col-span-2 lg:col-span-2 px-3 py-2 bg-white border-2 border-ligth-gray-green rounded-xl">
+                    <label for="search-location" class="text-xl text-forest-green font-semibold">Rechercher une ville</label>
+                    <input type="text" name="search" id="search-location" placeholder="Ex: Rabat, Safi, Youssofia, Nador ..." class="block border rounded-2xl bg-gray-100 border-gray-500 w-full text-lg px-3 py-1 mt-1 focus:outline-0 focus:border-forest-green">
+                </div>
+            <article id="weather-article" class="bg-white border-2 border-ligth-gray-green rounded-2xl px-2 py-1">
+                
                 <div class="flex justify-between py-2">
                     <div class="flex flex-col gap-2">
                         <h2 class="text-xl font-semibold text-forest-green">Météo</h2>
-                        <p id="location-name" class="text-sage-green text-lg">Nador, Maroc</p>
+                        <p id="weather-location-name" class="text-sage-green text-lg"></p>
                         <p class="text-4xl font-semibold">
-                            <span id="temperature-degre">30</span>
-                             <span id="temperature-sign">°C</span></p>
-                        <p id="weather-description" class="text-lg text-sage-green">Ensoleillé</p>
+                            <span id="temperature-degre"></span>
+                             <span id="temperature-unit"></span></p>
+                        <p id="weather-description" class="text-lg text-sage-green"></p>
                     </div>
                     <div>
                         <img src="./assets/icons/weather-icon.webp" alt="weather icon" class="h-16">
@@ -64,8 +69,9 @@
                 <div class="flex flex-col mt-2 gap-2">
                     <div class="flex justify-between">
                         <p class="text-sage-green text-lg">Vent</p>
-                        <p class="text-xl font-semibold"><span id="wind-speed-value">20</span>
-                        <span id="wind-speed-unit">Km/h</span></p>
+                        <p class="text-xl font-semibold">
+                            <span id="wind-speed-value"></span>
+                        <span id="wind-speed-unit"></span></p>
                     </div>
                     <div class="flex justify-between">
                         <p class="text-sage-green text-lg">Précipitations</p>
@@ -73,6 +79,13 @@
                         <span id="precipitation-unit">mm</span></p>
                     </div>
                     <p class="border-0 rounded-2xl py-3 px-2 my-2 text-green-600 text-lg font-light bg-gray-200">Conseil : surveillez l'hydratation des plantes exposées au soleil.</p>
+                </div>
+            </article>
+            <article id="location-search-empty" class="bg-white border-2 border-ligth-gray-green rounded-2xl px-2 py-1 hidden">
+                <div class="flex flex-col gap-2 text-center">
+                    <img src="./assets/images/cloudy-cloud-rain.png" alt="weather icon" class="w-32 h-auto self-center ">
+                    <p class="text-forest-green text-xl font-semibold">Aucune ville sélectionnée ou trouvé</p>
+                    <p class="text-lg text-sage-green w-8/12/12">Recherchez une ville pour consulter les conditions météorolog</p>
                 </div>
             </article>
             <article class="bg-white border-2 border-ligth-gray-green rounded-2xl px-2 py-4 flex flex-col gap-2">
