@@ -1,7 +1,8 @@
+//plants
 import { initDialog, renderPage } from "./rendering/render-page.js"
 import { addPlant, validatePlantForm } from "./add-update-plant.js";
 import { ShowfilterPlantsCards } from "./rendering/render-page.js";
-import { addPlantToState, returnPlantFromState, setPlantsToLS } from "./storage/plants-storage.js";
+import { returnPlantFromState } from "./storage/plants-storage.js";
 await renderPage()
 const add_plant_dialog = document.getElementById('add-plant-dialog')
 const plant_adding_form = document.getElementById('plant-adding-form')
@@ -74,3 +75,15 @@ function handleStockListeEvents(event)
 }
 
 stocks_list.addEventListener('click', handleStockListeEvents)
+
+//weather
+import { searchTheLocationWeather } from "./rendering/render-weather.js"; 
+let searchTimeOut = null
+const search_location = document.getElementById('search-location')
+search_location.addEventListener('input', () => {
+    clearTimeout(searchTimeOut)
+
+    searchTimeOut = setTimeout(function(){
+        searchTheLocationWeather(search_location.value)
+    }, 500)
+})
