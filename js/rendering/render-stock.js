@@ -7,7 +7,7 @@ export function createStockCard(stock_obj)
     const card = card_template.content.cloneNode(true)
     
     card.querySelector('article').setAttribute('plant-id', stock_obj.id)
-    card.querySelector('.stock-image').src = stock_obj.image
+    card.querySelector('.stock-image').src = (stock_obj.image != '' ? stock_obj.image : '../assets/images/image-non-disponible.webp')  
     card.querySelector('.stock-name').textContent = stock_obj.name
     card.querySelector('.stock-category').textContent = stock_obj.category
 

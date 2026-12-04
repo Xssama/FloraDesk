@@ -1,6 +1,7 @@
 import { applyFilters, applySorting, createStockCard } from "./render-stock.js";
 import { getPlants } from "../requests/stock-services.js";
 import { setPlantsToState, getPlnatsFromState } from "../storage/plants-storage.js";
+import { searchTheLocationWeather } from "./render-weather.js";
 
 const empty_search = document.getElementById('empty-search')
 const network_failed = document.getElementById('network-failed')
@@ -133,4 +134,5 @@ plants_sorts.addEventListener('change', async function () {
 export async function renderPage()
 {
     await LoadStocksCards()
+    searchTheLocationWeather('Nador')
 }
