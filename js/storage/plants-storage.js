@@ -16,6 +16,13 @@ export function getPlnatsFromState()
 {
     return state.plants
 }
+export function returnPlantFromState(plantID)
+{
+    const plant_selected = state.plants.find(element => 
+        element.id == plantID
+    )
+    return plant_selected
+}
 export function setPlantsToState(data)
 {
     state.length = 0

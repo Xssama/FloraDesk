@@ -17,31 +17,33 @@ const stocks_liste = document.getElementById('stocks-list')
 export function initDialog(dialog_element, plantToUpdate_obj = null)
 {
     const form = dialog_element.querySelector('form')
-
     const errorParagraphs = form.querySelectorAll('p')
     errorParagraphs.forEach(function(paragraph){
         paragraph.textContent = ''
         paragraph.classList.add('hidden')
     })
-    
-    if (plantToUpdate_obj == null) {
-        [...form.elements].forEach(function(element){
-            element.disabled = false
-            if (element.tagName === "INPUT" || element.tagName === 'SELECT') {
-                element.value = ''
-            }
-        })
-    }
-    else
+
+    let formElements = [...form.elements]
+
+    formElements.forEach(function(element){
+        element.disabled = false
+        
+        if (element.tagName === "INPUT" || element.tagName === 'SELECT') {
+            element.value = ''
+        }
+    })    
+
+    if (plantToUpdate_obj != null)
     {
-        form.querySelector('#plant-title').value = plantToUpdate_obj.title
-        form.querySelector('#plant-scientificName').value = plantToUpdate_obj.scientificName
-        form.querySelector('#unit-price').value = plantToUpdate_obj.price
-        form.querySelector('#stock-quantity').value = plantToUpdate_obj.quantity
-        form.querySelector('#plant-category').value = plantToUpdate_obj.category
-        form.querySelector('#plant-exposition').value = plantToUpdate_obj.exposition
-        form.querySelector('#plant-watering').value = plantToUpdate_obj.watering
-        form.querySelector('#plant-image').value = plantToUpdate_obj.image
+            form.querySelector('#update-plant-id').value = plantToUpdate_obj.id
+            form.querySelector('#plant-title').value = plantToUpdate_obj.name
+            form.querySelector('#plant-scientificName').value = plantToUpdate_obj.scientificName
+            form.querySelector('#unit-price').value = plantToUpdate_obj.price
+            form.querySelector('#stock-quantity').value = plantToUpdate_obj.quantity
+            form.querySelector('#plant-category').value = plantToUpdate_obj.category
+            form.querySelector('#plant-exposition').value = plantToUpdate_obj.exposition
+            form.querySelector('#plant-watering').value = plantToUpdate_obj.watering
+            //form.querySelector('#plant-image').value = plantToUpdate_obj.image
     }
     dialog_element.showModal()
 }
@@ -87,6 +89,8 @@ export async function LoadStocksCards()
 
         AddCardsToListe(stocksDataToShow)
     } catch (error) {
+        console.log(error);
+        
         loading_state.classList.add('hidden')
         if (error.type == 'network') {
             network_failed.classList.remove('hidden')

@@ -109,6 +109,7 @@ export function addPlant(update=false, plantID = -1)
         else
         {
             plant_obj.id = returnNextPlantID()
+            addPlantToState(plant_obj)
         }
         setPlantsToLS(getPlnatsFromState())
     }
