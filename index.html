@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <link rel="stylesheet" href="./src/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script type="module" src="./js/main.js" defer></script>
+</head>
+<body>
+    <header class="flex justify-between px-2 items-center">
+        <div class="flex gap-1">
+            <div>
+                <img src="./assets/icons/floradesk-logo.webp" alt="floradesk logo" class="h-16 w-20">
+            </div>
+            <div>
+                <h1 class="text-xl font-semibold text-forest-green">FloraDesk</h1>
+                <p class=" text-sage-green">Gestion de pépinière</p>
+            </div>            
+        </div>
+        <p class="text-forest-green text-lg border-0 bg-green-300  rounded-2xl px-2 font-semibold">Vue d'ensemble</p>
+    </header>
+    <main class="bg-gray-100 px-2 py-3">
+        <section class="flex flex-col">
+            <div>
+                <h2 class="text-2xl text-forest-green font-semibold">Tableau de bord</h2>
+                <p class="text-sage-green">Suivez et gérez votre stock de plantes.</p>
+            </div>
+            <div class="flex justify-between my-2 gap-1">
+                <article class="bg-white flex flex-col flex-1 gap-1 border-2 border-ligth-gray-green rounded-2xl px-3 py-1">
+                    <p class="text-green-600"><i class="fa-solid fa-seedling"></i></p>
+                    <p class="text-2xl font-semibold"><span id="refrences-numbers">2700</span></p>
+                    <p class="text-lg text-sage-green">Références</p>
+                </article>
+                <article class="bg-white flex flex-col flex-1 gap-1 border-2 border-ligth-gray-green rounded-2xl px-3 py-1">
+                    <p class="text-green-600"><i class="fa-brands fa-unity"></i></p>
+                    <p class="text-2xl font-semibold"><span id="refrences-numbers">900</span></p>
+                    <p class="text-lg text-sage-green">Unités en stock</p>
+                </article>
+                <article class="bg-white flex flex-col flex-1 gap-1 border-2 border-ligth-gray-green rounded-2xl px-3 py-1">
+                    <p class="text-green-600"><i class="fa-solid fa-wallet"></i></p>
+                    <p class="text-2xl font-semibold"><span id="refrences-numbers">16000</span></p>
+                    <p class="text-lg text-sage-green">Valeur (DH)</p>
+                </article>
+            </div>
+        </section>
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-3">
+            <article class="bg-white border-2 border-ligth-gray-green rounded-2xl px-2 py-1">
+                <div class="flex justify-between py-2">
+                    <div class="flex flex-col gap-2">
+                        <h2 class="text-xl font-semibold text-forest-green">Météo</h2>
+                        <p id="location-name" class="text-sage-green text-lg">Nador, Maroc</p>
+                        <p class="text-4xl font-semibold">
+                            <span id="temperature-degre">30</span>
+                             <span id="temperature-sign">°C</span></p>
+                        <p id="weather-description" class="text-lg text-sage-green">Ensoleillé</p>
+                    </div>
+                    <div>
+                        <img src="./assets/icons/weather-icon.webp" alt="weather icon" class="h-16">
+                    </div>
+                </div>
+                <hr class="text-gray-200 border-t-4 rounded-2xl">
+                <div class="flex flex-col mt-2 gap-2">
+                    <div class="flex justify-between">
+                        <p class="text-sage-green text-lg">Vent</p>
+                        <p class="text-xl font-semibold"><span id="wind-speed-value">20</span>
+                        <span id="wind-speed-unit">Km/h</span></p>
+                    </div>
+                    <div class="flex justify-between">
+                        <p class="text-sage-green text-lg">Précipitations</p>
+                        <p class="text-xl font-semibold"><span id="precipitation-value">0</span>
+                        <span id="precipitation-unit">mm</span></p>
+                    </div>
+                    <p class="border-0 rounded-2xl py-3 px-2 my-2 text-green-600 text-lg font-light bg-gray-200">Conseil : surveillez l'hydratation des plantes exposées au soleil.</p>
+                </div>
+            </article>
+            <article class="bg-white border-2 border-ligth-gray-green rounded-2xl px-2 py-4 flex flex-col gap-2">
+                <div class="flex justify-between">
+                    <div class="flex flex-col gap-4">
+                        <h2 class="text-xl font-semibold text-forest-green">État du stock</h2>
+                        <p class="text-4xl font-semibold">4</p>
+                        <p class="text-lg text-sage-green">Plantes en stock critique</p>
+                    </div>
+                    <div>
+                        <img src="./assets/icons/important-icon.png" alt="important icon" class="h-16">
+                    </div>
+                </div>
+                <hr class="text-gray-200 border-t-4 rounded-2xl">
+                <div class="flex flex-col gap-2 [&>p]:text-xl font-thin text-forest-green">
+                    <p>
+                        <i class="fa-solid fa-circle text-soft-red"></i>
+                        Stock faible : quantité ≤ 5
+                    </p>
+                    <p>
+                        <i class="fa-solid fa-circle text-soft-green"></i>
+                        Stock normal : quantité > 5
+                    </p>
+                </div>
+            </article>
+        </section>
+        <section>
+            <div class="bg-white flex flex-col flex-1 gap-2 border-2 border-ligth-gray-green rounded-2xl my-3 py-4 px-2">
+                <div class="flex justify-between">
+                    <h2 class="text-lg font-semibold text-forest-green">Inventaire des plantes</h2>
+                    <button class="add-plant-btn border bg-green-700 px-2 py-1 text-lg text-white rounded-xl shadow-sm hover:cursor-pointer focus:bg-gray-900"> &plus; Ajouter une plante</button>
+                </div>
+                <div class="">
+                    <p class="bg-gray-200/70 border-0 rounded-2xl p-2">
+                        <i class="fa-solid fa-magnifying-glass text-black/70"></i>
+                        <input id="plants-search" type="text" placeholder="Rechercher une plante..." class="w-11/12 border-0 focus:outline-0">
+                    </p>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <select name="plants-categories" id="select-plant-category" class="flex-1 p-2 border-2 border-ligth-gray-green rounded-2xl text-lg">
+                        <option value="" disabled hidden selected>Toutes catégories</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+                    <select name="plants-sorts" id="plants-sorts" class="flex-1 p-2 border-2 border-ligth-gray-green rounded-2xl text-lg font-than">
+                        <option value="" disabled selected hidden>trier par: Nom</option>
+                        <option value="name-asc">Nom (A-Z)</option>
+                        <option value="name-desc">Nom (Z-A)</option>
+                        <option value="price-asc">Prix (Croissante)</option>
+                        <option value="price-desc">Prix (Décroissante)</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <ul id="stocks-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-3 gap-2"></ul>
+                <!-- empty search -->
+                <div id="empty-search" class="flex flex-col items-center gap-2 hidden">
+                    <img src="./assets/images/empty-search-icon.png" alt="aucune result icon" class="w-1/5">
+                    <p class="text-2xl font-semibold text-text">Aucun résultat trouvé</p>
+                    <p class="w-8/12 text-center text-muted">Aucun plante ne correspond à votre recherche ou aux filtres sélectionnés.</p>
+                    <button class="reset-filtres text-xl border px-4 py-2 font-semibold rounded-lg border-gray-200 hover:bg-gray-400 focus:bg-black/80 focus:text-white">Réinitialiser les filtres</button>
+                </div>
+                <!-- Network failed -->
+                <div id="network-failed" class="flex flex-col items-center gap-2 hidden">
+                    <img src="./assets/images/network-failed-icon.png" alt="connexion impossible icon" class="w-1/5">
+                    <p class="text-2xl font-semibold text-text">Impossible de charger les plantes</p>
+                    <p class="w-8/12 text-center text-muted">Une erreur est survenue lors de la récupération du catalogue. Vérifiez votre connexion et réessayez.</p>
+                    <button id="retry-network-error" class="text-xl border px-4 py-2 font-semibold rounded-lg border-gray-200 hover:bg-gray-400 focus:bg-black/80 focus:text-white"><i class="fa-solid fa-arrows-rotate"></i>  Réessayer</button>
+                    <p class="text-center text-sm text-muted">Erreur : connexion impossible</p>
+                </div>
+                <!-- loading products -->
+                <div id="loading-state" class="flex flex-col items-center gap-4 hidden">
+                    <img src="./assets/images/loading-icon.png" alt="connexion impossible icon" class="w-1/5">
+                    <p class="text-2xl font-semibold text-text">Chargement des produits...</p>
+                    <p class="text-center text-sm text-muted">Veuillez patienter.</p>
+                </div>
+                <!-- Catalogue empty -->
+                <div id="catalogue-empty" class="flex flex-col items-center gap-2 hidden">
+                    <img src="./assets/images/empty-catalogue-icon.png" alt="catalogue vide icon" class="w-1/5">
+                    <p class="text-2xl font-semibold text-text">Votre catalogue est vide</p>
+                    <p class="w-8/12 text-center text-muted">Vous n'avez pas encore ajouté de produits. Commencez par créer votre premier article.</p>
+                    <button class="add-product text-xl border px-4 py-2 font-semibold rounded-lg border-gray-200 hover:bg-gray-400 focus:bg-black/80 focus:text-white"><i class="fa-solid fa-plus"></i> Ajouter un produit</button>
+                </div>
+                <!-- other cases -->
+                <div id="other-errors" class="flex flex-col items-center gap-2 hidden">
+                    <img src="./assets/images/error-icon.png" alt="catalogue vide icon" class="w-1/5">
+                    <p class="text-2xl font-semibold text-text">Une erreur est survenue</p>
+                    <p class="w-8/12 text-center text-muted">Impossible de charger les produits. Veuillez réessayer.</p>
+                    <button id="retry-other-errors" class="text-xl border px-4 py-2 font-semibold rounded-lg border-gray-200 hover:bg-gray-400 focus:bg-black/80 focus:text-white">Reessayer</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer></footer>
+    <template id="stock-card-template">
+        <article class="bg-white border-2 border-ligth-gray-green shadow-lg rounded-xl">
+            <div class="border-0 rounded-t-2xl h-96 w-full">
+                <img src="./assets/images/Image-non-disponible.webp" class="border-0 rounded-t-2xl stock-image h-full w-full  object-cover">
+            </div>
+            <div class="flex justify-between py-5 pl-3">
+                <div class="flex flex-col gap-2">
+                    <p class="stock-status normal-status border-0 text-lg rounded-2xl font-bold shadow-sm text-center w-32 shrink-0"></p>
+                    <p class="stock-name text-2xl font-semibold"></p>
+                    <p class="stock-category text-lg text-sage-green"></p>
+                    <p class="text-2xl font-thin text-sage-green">
+                        stock - <span class="stock-quantite"></span></p>
+                </div>
+                <div class="self-baseline-last pr-2">
+                    <p class="text-2xl font-semibold"><span class="unit-price"></span> DH</p>
+                </div>
+            </div>
+            <hr class="mx-3 text-gray-300 border-t-2">
+            <div class="flex justify-self-end gap-3 py-3 pr-2 [&>button]:hover:cursor-pointer">
+                <button class="border border-gray-400 px-2 py-1 rounded-lg" data-action="edit-plant"> 
+                    &#128393; Modifier</button>
+                <button class="border border-orange-600 px-2 py-1 rounded-lg" data-action="delete-plant"><i class="fa-regular fa-trash-can text-red-500"></i></button>
+            </div>
+        </article>
+    </template>
+    <dialog
+        id="add-plant-dialog"
+        class="w-[calc(100%-2rem)] m-auto max-w-lg rounded-xl p-0 shadow-xl backdrop:bg-black/50"
+    >
+        <form id="plant-adding-form" class="space-y-4 p-6">
+            <input type="text" name="id" id="update-plant-id" class="hidden">
+            <div class="flex items-center justify-between">
+                <h2 id="plant-dialog-title" class="text-xl font-semibold text-gray-800">
+                    Ajouter une plante
+                </h2>
+
+                <button
+                    type="button"
+                    id="close-dialog"
+                    class="text-2xl text-gray-400 hover:text-gray-700"
+                    aria-label="Fermer"
+                >
+                    &times;
+                </button>
+            </div>
+            <div>
+                <label for="plant-title" class="mb-1 block text-sm font-medium text-gray-700">
+                    Titre du plante
+                </label>
+                <input
+                    type="text"
+                    id="plant-title"
+                    name="title"
+                    required
+                    minlength="3"
+                    maxlength="80"
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-0 focus:border-amber-500"
+                >
+                <p
+                    id="plant-title-error"
+                    class="hidden rounded-lg bg-red-50 mt-2 px-3 py-2 text-sm text-red-600"
+                ></p>
+            </div>
+            <div>
+                <label for="plant-scientificName" class="mb-1 block text-sm font-medium text-gray-700">
+                    scientifique nom du plante
+                </label>
+                <input
+                    type="text"
+                    id="plant-scientificName"
+                    name="scientificName"
+                    required
+                    minlength="3"
+                    maxlength="80"
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-0 focus:border-amber-500"
+                >
+                <p
+                    id="scientificName-error"
+                    class="hidden rounded-lg bg-red-50 mt-2 px-3 py-2 text-sm text-red-600"
+                ></p>
+            </div>
+            <div>
+                <label for="unit-price" class="mb-1 block text-sm font-medium text-gray-700">
+                    Prix (MAD)
+                </label>
+                <input
+                    type="number"
+                    id="unit-price"
+                    name="price"
+                    min="0"
+                    required
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-amber-500"
+                >
+                <p
+                    id="unit-price-error"
+                    class="hidden rounded-lg bg-red-50 mt-2 px-3 py-2 text-sm text-red-600"
+                ></p>
+            </div>
+            <div>
+                <label for="stock-quantity" class="mb-1 block text-sm font-medium text-gray-700">
+                    Quantité
+                </label>
+                <input
+                    type="number"
+                    id="stock-quantity"
+                    name="quantity"
+                    min="0"
+                    required
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-amber-500"
+                >
+                <p
+                    id="quantity-error"
+                    class="hidden rounded-lg bg-red-50 mt-2 px-3 py-2 text-sm text-red-600"
+                ></p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="col-span-2">
+                    <label for="plant-category" class="mb-1 block text-sm font-medium text-gray-700">
+                        Catégorie
+                    </label>
+                    <select
+                        id="plant-category"
+                        name="category"
+                        class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2"
+                    >
+                        <option value="" hidden disabled selected>Choisir une catégorie</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="plant-exposition" class="mb-1 block text-sm font-medium text-gray-700">
+                        Exposition 
+                    </label>
+                    <select
+                        id="plant-exposition"
+                        name="exposition"
+                        class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2"
+                    >
+                        <option value="" hidden disabled selected>Choisir une exposition </option>
+                        <option value="Mi-ombre">Mi-ombre</option>
+                        <option value="Plein soleil">Plein soleil</option>
+                        <option value="Lumière indirecte">Lumière indirecte</option>
+                        <option value="Ombre">Ombre</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="plant-watering" class="mb-1 block text-sm font-medium text-gray-700">
+                        Arrosage 
+                    </label>
+                    <select
+                        id="plant-watering"
+                        name="watering"
+                        class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2"
+                    >
+                        <option value="" hidden disabled selected>Choisir une arrosage </option>
+                        <option value="Fréquent">Fréquent</option>
+                        <option value="Faible">Faible</option>
+                        <option value="Modéré">Modéré</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3 border-t border-gray-100 pt-4">
+                <button
+                    type="button"
+                    id="cancel-plant-dialog"
+                    class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                >
+                    Annuler
+                </button>
+
+                <button
+                    type="submit"
+                    id="save-plant-btn"
+                    class="rounded-lg bg-amber-500 px-5 py-2 text-sm font-semibold text-white hover:bg-amber-600"
+                >
+                    Ajouter
+                </button>
+            </div>
+            <p
+                    id="add-plant-error"
+                    class="hidden rounded-lg bg-red-50 mt-2 px-3 py-2 text-sm text-red-600"
+            ></p>
+
+        </form>
+    </dialog>
+</body>
+</html>
