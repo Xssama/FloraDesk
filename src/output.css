@@ -214,6 +214,9 @@
   .absolute {
     position: absolute;
   }
+  .static {
+    position: static;
+  }
   .right-0 {
     right: 0px;
   }
