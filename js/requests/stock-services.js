@@ -1,9 +1,10 @@
 import { request } from "./request.js"
+import { getPlnatsFromLS } from "../storage/plants-storage.js"
 
-const PLANTS_STORAGE_KEY = "FloraDesk_plants_v1"
 export async function getPlants()
 {
-    if (localStorage.getItem(PLANTS_STORAGE_KEY) == null) {
+    const data = getPlnatsFromLS()
+    if (data == null) {
         try {
             const PlantsData = await request('../../db-plants.json')
             
@@ -13,6 +14,6 @@ export async function getPlants()
         }
     }
     else {
-        return JSON.parse(localStorage.getItem(PLANTS_STORAGE_KEY)) || []
+        return data
     }
 }
