@@ -7,7 +7,7 @@ export function filterBySearch(arr, searchInput)
     
     const filtredTable = arr.filter((element) =>
     {
-        if (element.name.toLowerCase().includes(normlizedSearchInput)) {
+        if (element.name.toLowerCase().includes(normlizedSearchInput) || element.scientificName.toLowerCase().includes(normlizedSearchInput)) {
             return true
         }
         return false
