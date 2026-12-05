@@ -30,17 +30,17 @@
             <div class="flex justify-between my-2 gap-1">
                 <article class="bg-white flex flex-col flex-1 gap-1 border-2 border-ligth-gray-green rounded-2xl px-3 py-1">
                     <p class="text-green-600"><i class="fa-solid fa-seedling"></i></p>
-                    <p class="text-2xl font-semibold"><span id="refrences-numbers">2700</span></p>
+                    <p class="text-2xl font-semibold"><span id="refrences-numbers"></span></p>
                     <p class="text-lg text-sage-green">Références</p>
                 </article>
                 <article class="bg-white flex flex-col flex-1 gap-1 border-2 border-ligth-gray-green rounded-2xl px-3 py-1">
                     <p class="text-green-600"><i class="fa-brands fa-unity"></i></p>
-                    <p class="text-2xl font-semibold"><span id="refrences-numbers">900</span></p>
+                    <p class="text-2xl font-semibold"><span id="total-units-value"></span></p>
                     <p class="text-lg text-sage-green">Unités en stock</p>
                 </article>
                 <article class="bg-white flex flex-col flex-1 gap-1 border-2 border-ligth-gray-green rounded-2xl px-3 py-1">
                     <p class="text-green-600"><i class="fa-solid fa-wallet"></i></p>
-                    <p class="text-2xl font-semibold"><span id="refrences-numbers">16000</span></p>
+                    <p class="text-2xl font-semibold"><span id="total-stock-value"></span></p>
                     <p class="text-lg text-sage-green">Valeur (DH)</p>
                 </article>
             </div>
@@ -138,6 +138,8 @@
                         <option value="name-desc">Nom (Z-A)</option>
                         <option value="price-asc">Prix (Croissante)</option>
                         <option value="price-desc">Prix (Décroissante)</option>
+                        <option value="quantity-asc">Quantité (Croissante)</option>
+                        <option value="quantity-desc">Quantité (Décroissante)</option>
                     </select>
                 </div>
             </div>
@@ -191,6 +193,7 @@
                 <div class="flex flex-col gap-2">
                     <p class="stock-status normal-status border-0 text-lg rounded-2xl font-bold shadow-sm text-center w-32 shrink-0"></p>
                     <p class="stock-name text-2xl font-semibold"></p>
+                    <p class="stock-scientific-name text-xl text-green-800 font-semibold"></p>
                     <p class="stock-category text-lg text-sage-green"></p>
                     <p class="text-2xl font-thin text-sage-green">
                         stock - <span class="stock-quantite"></span></p>

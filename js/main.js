@@ -31,7 +31,7 @@ function disableFormControllers()
     const form = add_plant_dialog.querySelector("form")
     const formControlers = [...form.elements]
     formControlers.forEach(function(element){
-        if (element.getAttribute('id') != "cancel-dialog" && element.getAttribute('id') != "cancel-plant-dialog" ) {
+        if (element.getAttribute('id') != "close-dialog" && element.getAttribute('id') != "cancel-plant-dialog" ) {
             element.disabled = true
         }
     })
