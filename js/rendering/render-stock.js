@@ -1,5 +1,5 @@
 import { filterByCategory, filterBySearch } from "../filters/filter-stock.js"
-import { sortByName, sortByPrice } from "../sorts/sort-stocks.js"
+import { sortByName, sortByPrice, sortByQuantity } from "../sorts/sort-stocks.js"
 
 const card_template = document.getElementById('stock-card-template')
 export function createStockCard(stock_obj)
@@ -44,6 +44,10 @@ export function applySorting(stock_arr, sortValue)
             return sortByPrice(stock_arr)
         case 'price-desc':
             return sortByPrice(stock_arr, 'desc')
+        case 'quantity-asc':
+            return sortByQuantity(stock_arr)
+        case 'quantity-desc':
+            return sortByQuantity(stock_arr, 'desc')
         default:
             return stock_arr;
     }
