@@ -9,6 +9,7 @@ export function createStockCard(stock_obj)
     card.querySelector('article').setAttribute('plant-id', stock_obj.id)
     card.querySelector('.stock-image').src = (stock_obj.image != '' ? stock_obj.image : '../assets/images/image-non-disponible.webp')  
     card.querySelector('.stock-name').textContent = stock_obj.name
+    card.querySelector('.stock-scientific-name').textContent = stock_obj.scientificName
     card.querySelector('.stock-category').textContent = stock_obj.category
 
     const price_element = card.querySelector('.unit-price')
