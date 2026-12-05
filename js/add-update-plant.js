@@ -13,6 +13,7 @@ const quantity_error = document.getElementById('quantity-error')
 const plant_category = document.getElementById('plant-category')
 const plant_exposition = document.getElementById('plant-exposition')
 const plant_watering = document.getElementById('plant-watering')
+const plant_image = document.getElementById('plant-image')
 
 function showFieldError(errorElement, isValid, message) {
     errorElement.textContent = isValid ? "" : message;
@@ -99,7 +100,7 @@ export function addPlant(update=false, plantID = -1)
             watering: plant_watering.value,
             quantity: parseInt(stock_quantity.value),
             price: parseFloat(unit_price.value),
-            image: ''
+            image: plant_image.value
         }
         
         if (update && plantID != -1) {

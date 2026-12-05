@@ -45,7 +45,7 @@ export function initDialog(dialog_element, plantToUpdate_obj = null)
             form.querySelector('#plant-category').value = plantToUpdate_obj.category
             form.querySelector('#plant-exposition').value = plantToUpdate_obj.exposition
             form.querySelector('#plant-watering').value = plantToUpdate_obj.watering
-            //form.querySelector('#plant-image').value = plantToUpdate_obj.image
+            form.querySelector('#plant-image').value = plantToUpdate_obj.image
     }
     dialog_element.showModal()
 }
