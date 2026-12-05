@@ -1,5 +1,5 @@
 import { filterByCategory, filterBySearch } from "../filters/filter-stock.js"
-import { sortByName, sortByPrice } from "../sorts/sort-stocks.js"
+import { sortByName, sortByPrice, sortByQuantity } from "../sorts/sort-stocks.js"
 
 const card_template = document.getElementById('stock-card-template')
 export function createStockCard(stock_obj)
@@ -9,6 +9,7 @@ export function createStockCard(stock_obj)
     card.querySelector('article').setAttribute('plant-id', stock_obj.id)
     card.querySelector('.stock-image').src = (stock_obj.image != '' ? stock_obj.image : '../assets/images/image-non-disponible.webp')  
     card.querySelector('.stock-name').textContent = stock_obj.name
+    card.querySelector('.stock-scientific-name').textContent = stock_obj.scientificName
     card.querySelector('.stock-category').textContent = stock_obj.category
 
     const price_element = card.querySelector('.unit-price')
@@ -43,6 +44,10 @@ export function applySorting(stock_arr, sortValue)
             return sortByPrice(stock_arr)
         case 'price-desc':
             return sortByPrice(stock_arr, 'desc')
+        case 'quantity-asc':
+            return sortByQuantity(stock_arr)
+        case 'quantity-desc':
+            return sortByQuantity(stock_arr, 'desc')
         default:
             return stock_arr;
     }

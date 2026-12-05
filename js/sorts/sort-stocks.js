@@ -32,3 +32,16 @@ export function sortByPrice(arr, order='asc')
     }
 }
 
+export function sortByQuantity(arr, order="asc")
+{
+    if (order == "asc") {
+        return arr.sort((A, B) => A.quantity - B.quantity)
+    }
+    else if (order == 'desc') {
+        return arr.sort((A, B) => B.quantity - A.quantity)
+    }
+    else
+    {
+        return arr
+    }
+}
