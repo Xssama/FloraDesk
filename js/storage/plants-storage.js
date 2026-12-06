@@ -25,7 +25,7 @@ export function returnPlantFromState(plantID)
 }
 export function setPlantsToState(data)
 {
-    state.length = 0
+    state.plants.length = 0
     data.forEach(function(element){
         state.plants.push(element)
     })
