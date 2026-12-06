@@ -91,7 +91,7 @@
                 <div class="flex justify-between">
                     <div class="flex flex-col gap-4">
                         <h2 class="text-xl font-semibold text-forest-green">État du stock</h2>
-                        <p class="text-4xl font-semibold">4</p>
+                        <p id="plants-critical-stock-count" class="text-4xl font-semibold">-</p>
                         <p class="text-lg text-sage-green">Plantes en stock critique</p>
                     </div>
                     <div>
@@ -171,7 +171,7 @@
                     <img src="./assets/images/empty-catalogue-icon.png" alt="catalogue vide icon" class="w-1/5">
                     <p class="text-2xl font-semibold text-text">Votre catalogue est vide</p>
                     <p class="w-8/12 text-center text-muted">Vous n'avez pas encore ajouté de produits. Commencez par créer votre premier article.</p>
-                    <button class="add-product text-xl border px-4 py-2 font-semibold rounded-lg border-gray-200 hover:bg-gray-400 focus:bg-black/80 focus:text-white"><i class="fa-solid fa-plus"></i> Ajouter un produit</button>
+                    <button class="add-plant-btn text-xl border px-4 py-2 font-semibold rounded-lg border-gray-200 hover:bg-gray-400 focus:bg-black/80 focus:text-white"><i class="fa-solid fa-plus"></i> Ajouter un produit</button>
                 </div>
                 <!-- other cases -->
                 <div id="other-errors" class="flex flex-col items-center gap-2 hidden">
@@ -250,7 +250,7 @@
             </div>
             <div>
                 <label for="plant-scientificName" class="mb-1 block text-sm font-medium text-gray-700">
-                    scientifique nom du plante
+                    Scientifique nom du plante
                 </label>
                 <input
                     type="text"
@@ -263,6 +263,21 @@
                 >
                 <p
                     id="scientificName-error"
+                    class="hidden rounded-lg bg-red-50 mt-2 px-3 py-2 text-sm text-red-600"
+                ></p>
+            </div>
+            <div>
+                <label for="plant-image" class="mb-1 block text-sm font-medium text-gray-700">
+                    Plante image lien
+                </label>
+                <input
+                    type="text"
+                    id="plant-image"
+                    name="image"
+                    class="w-full rounded-lg border border-gray-300 px-3 py-2 outline-0 focus:border-amber-500"
+                >
+                <p
+                    id="plant-image-error"
                     class="hidden rounded-lg bg-red-50 mt-2 px-3 py-2 text-sm text-red-600"
                 ></p>
             </div>
@@ -377,14 +392,16 @@
     </dialog>
      <dialog id="confirmation-dialog"
     class="w-[calc(100%-2rem)] max-w-sm m-auto rounded-xl p-6 shadow-xl backdrop:bg-black/50">
-    <form method="dialog">
-        <div>
-            <h2 class="dialog-title text-lg font-semibold text-gray-800"></h2>
-            <p class="dialog-message mt-2 text-sm text-gray-600"></p>
-        </div>
-        <div class="flex justify-end gap-3">
-            <button value="cancel" class="cancel-btn rounded-lg border border-gray-300 px-4 py-2 text-sm"></button>
-            <button value="confirm" class="confirmation-btn rounded-lg bg-black/70 px-4 py-2 text-sm font-semibold text-white"></button>
-        </div>
+        <form method="dialog">
+            <div>
+                <h2 class="dialog-title text-lg font-semibold text-gray-800"></h2>
+                <p class="dialog-message mt-2 text-sm text-gray-600"></p>
+            </div>
+            <div class="flex justify-end gap-3">
+                <button value="cancel" class="cancel-btn rounded-lg border border-gray-300 px-4 py-2 text-sm"></button>
+                <button value="confirm" class="confirmation-btn rounded-lg bg-black/70 px-4 py-2 text-sm font-semibold text-white"></button>
+            </div>
+        </form>
+    </dialog>
 </body>
 </html>

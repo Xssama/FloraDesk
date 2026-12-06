@@ -18,3 +18,9 @@ export function numberOfRefrences(plants_arr)
     const plantsWithStock = plants_arr.filter((plant) => plant.quantity > 0)
     return plantsWithStock.length
 }
+
+export function stocksCriticalCount(plants_arr)
+{
+    const filtredPlants = plants_arr.filter((plant) => plant.quantity <= 5)
+    return filtredPlants.length
+}
