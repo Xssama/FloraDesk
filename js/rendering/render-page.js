@@ -14,7 +14,9 @@ const search_input = document.getElementById('plants-search')
 const plants_categories = document.getElementById('select-plant-category')
 const plants_sorts = document.getElementById('plants-sorts')
 
+const resetPlantsFiltersBtns = document.querySelectorAll('.reset-filtres')
 const stocks_liste = document.getElementById('stocks-list')
+const retry_network_error = document.getElementById('retry-network-error')
 
 export function initDialog(dialog_element, plantToUpdate_obj = null)
 {
@@ -122,7 +124,17 @@ export function ShowfilterPlantsCards(Plants_data = null)
         }
         AddCardsToListe(stocksDataToShow)   
 }
-
+export function resetFilters()
+{
+    search_input.value = ''
+    plants_categories.value = ''
+    ShowfilterPlantsCards(getPlnatsFromState())
+    empty_search.classList.add('hidden')
+}
+resetPlantsFiltersBtns.forEach(function(btn){
+    btn.addEventListener('click', resetFilters)
+})
+retry_network_error.addEventListener('click', renderPage)
 search_input.addEventListener('input', async function () {
     ShowfilterPlantsCards(getPlnatsFromState())   
 })
