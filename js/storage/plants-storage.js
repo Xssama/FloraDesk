@@ -70,6 +70,9 @@ export function deletePlantFromState(plantID)
 
 export function returnNextPlantID()
 {
+    if (state.plants.length === 0) {
+        return "plt-001"
+    }
     const lastID = state.plants[state.plants.length -1 ].id
     const NextPlantID_LastDigits = Number(lastID.slice(4, 7)) + 1
     const NextPlantid = 'plt-' + NextPlantID_LastDigits.toString().padStart(3, "0")
