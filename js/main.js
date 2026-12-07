@@ -4,6 +4,7 @@ import { initDialog, renderPage } from "./rendering/render-page.js"
 import { addPlant, validatePlantForm } from "./add-update-plant.js";
 import { ShowfilterPlantsCards } from "./rendering/render-page.js";
 import { deletePlantFromState, getPlnatsFromState, returnPlantFromState, setPlantsToLS } from "./storage/plants-storage.js";
+import {renderdashboard} from "./rendering/render-dashboard.js"
 
 await renderPage()
 const add_plant_dialog = document.getElementById('add-plant-dialog')
@@ -53,6 +54,7 @@ plant_adding_form.addEventListener('submit', function(event){
     }
     disableFormControllers()
     ShowfilterPlantsCards()
+    renderdashboard()
 })
 
 
